@@ -722,8 +722,6 @@
   "deduplication_criteria_2": "Broj EXIF podataka",
   "deduplication_info": "Informacije o deduplikaciji",
   "deduplication_info_description": "Da bismo automatski unapred odabrali datoteke i uklonili duplikate grupno, gledamo:",
-  "default_locale": "Podrazumevana lokacija (locale)",
-  "default_locale_description": "Formatirajte datume i brojeve na osnovu lokalizacije vašeg pretraživača",
   "delete": "Obriši",
   "delete_album": "Obriši album",
   "delete_api_key_prompt": "Da li ste sigurni da želite da izbrišete ovaj API ključ (key)?",
