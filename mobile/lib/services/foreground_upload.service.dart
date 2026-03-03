@@ -76,7 +76,8 @@ class ForegroundUploadService {
   }
 
   Future<List<LocalAsset>> getBackupCandidates(String userId, {bool onlyHashed = true}) {
-    return _backupRepository.getCandidates(userId, onlyHashed: onlyHashed);
+    final prioritizePhotos = _appSettingsService.getSetting(AppSettingsEnum.prioritizePhotosBackup);
+    return _backupRepository.getCandidates(userId, onlyHashed: onlyHashed, prioritizePhotos: prioritizePhotos);
   }
 
   /// Bulk upload of backup candidates from selected albums
@@ -86,7 +87,8 @@ class ForegroundUploadService {
     UploadCallbacks callbacks = const UploadCallbacks(),
     bool useSequentialUpload = false,
   }) async {
-    final candidates = await _backupRepository.getCandidates(userId);
+    final prioritizePhotos = _appSettingsService.getSetting(AppSettingsEnum.prioritizePhotosBackup);
+    final candidates = await _backupRepository.getCandidates(userId, prioritizePhotos: prioritizePhotos);
     if (candidates.isEmpty) {
       return;
     }

@@ -162,7 +162,8 @@ class BackgroundUploadService {
     await _storageRepository.clearCache();
     shouldAbortQueuingTasks = false;
 
-    final candidates = await _backupRepository.getCandidates(userId);
+    final prioritizePhotos = _appSettingsService.getSetting(AppSettingsEnum.prioritizePhotosBackup);
+    final candidates = await _backupRepository.getCandidates(userId, prioritizePhotos: prioritizePhotos);
     if (candidates.isEmpty) {
       _logger.info("No new backup candidates found, finishing background upload");
       return;

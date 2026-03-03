@@ -33,6 +33,12 @@ class DriftBackupSettings extends ConsumerWidget {
         ),
         const _UseWifiForUploadVideosButton(),
         const _UseWifiForUploadPhotosButton(),
+        const Divider(),
+        SettingGroupTitle(
+          title: "upload_order".t(context: context),
+          icon: Icons.sort,
+        ),
+        const _PrioritizePhotosBackupButton(),
         if (CurrentPlatform.isAndroid) ...[
           const Divider(),
           SettingGroupTitle(
@@ -244,6 +250,19 @@ class _UseWifiForUploadPhotosButton extends ConsumerWidget {
       appSettingsEnum: AppSettingsEnum.useCellularForUploadPhotos,
       titleKey: "photos",
       subtitleKey: "network_requirement_photos_upload",
+    );
+  }
+}
+
+class _PrioritizePhotosBackupButton extends ConsumerWidget {
+  const _PrioritizePhotosBackupButton();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return const _SettingsSwitchTile(
+      appSettingsEnum: AppSettingsEnum.prioritizePhotosBackup,
+      titleKey: "prioritize_photos_backup",
+      subtitleKey: "prioritize_photos_backup_description",
     );
   }
 }

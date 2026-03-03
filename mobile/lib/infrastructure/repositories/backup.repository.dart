@@ -81,7 +81,7 @@ class DriftBackupRepository extends DriftDatabaseRepository {
     );
   }
 
-  Future<List<LocalAsset>> getCandidates(String userId, {bool onlyHashed = true}) async {
+  Future<List<LocalAsset>> getCandidates(String userId, {bool onlyHashed = true, bool prioritizePhotos = false}) async {
     final selectedAlbumIds = _db.localAlbumEntity.selectOnly(distinct: true)
       ..addColumns([_db.localAlbumEntity.id])
       ..where(_db.localAlbumEntity.backupSelection.equalsValue(BackupSelection.selected));
@@ -106,7 +106,10 @@ class DriftBackupRepository extends DriftDatabaseRepository {
             ) &
             lae.id.isNotInQuery(_getExcludedSubquery()),
       )
-      ..orderBy([(localAsset) => OrderingTerm.desc(localAsset.createdAt)]);
+      ..orderBy([
+        if (prioritizePhotos) (localAsset) => OrderingTerm.asc(localAsset.type),
+        (localAsset) => OrderingTerm.desc(localAsset.createdAt),
+      ]);
 
     if (onlyHashed) {
       query.where((lae) => lae.checksum.isNotNull());
